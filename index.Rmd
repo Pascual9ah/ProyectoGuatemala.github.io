@@ -1,0 +1,191 @@
+---
+title: "Influencia del estado nutricional y la condición corporal de los machos de Pisaura mirabilis sobre la elaboración de regalos nupciales
+"
+author: "José María Alejandre García, Pascual Álvarez Hidalgo, Javier Laino"
+date: "`r Sys.Date()`"
+output: 
+ html_document: 
+   toc: true
+   number_sections: true
+ github_document:
+   html_preview: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# **Índice**
+1. Introducción\
+2. Objetivos\
+3. Hipótesis\
+4. Materiales y métodos\
+5. Análisis exploratorio\
+6. Transformación de los datos\
+7. Análisis descriptivo\
+8. Comparación de medias\
+9. Test de independencia\
+10. Modelización\
+11. Modelos lineales generalizados\
+12. Selección de modelos\ 
+13. Discusión \
+14. Conclusión
+
+
+
+# **Introducción**
+
+# **Objetivos**
+
+# **Hipótesis**
+
+# **Materiales y Métodos**
+
+**Diseño experimental y obtención de datos**
+
+Se analizaron los datos experimentales publicados por Ghislandi et al. (2017) sobre
+Pisaura mirabilis (𝑁 = 34 machos adultos de edad homogénea), mantenidos en
+laboratorio bajo dos regímenes alimenticios (FOOD TREATMENT):
+
+**-  Grupo bien alimentado (WF/ High Food):** 𝑛 = 24 machos alimentados con
+dos insectos por semana.
+
+**-  Grupo bajo alimento (LF/ Low Food):**  𝑛 = 10 machos sometidos a
+restricción dietética (un insecto por semana).
+
+Para estimular la conducta de cortejo y preparación del regalo nupcial, cada macho
+fue introducido en un recipiente pequeño que previamente había albergado una
+hembra sexualmente receptiva, proporcionándole una ninfa viva de grillo como
+presa. Si el macho no capturaba la presa en un margen de 20 minutos o no la
+envolvía en seda, el ensayo se daba por finalizado y se repetía al día siguiente,
+registrando el número de intento (N TRIAL, valores de 1 a 3)
+
+**Variables Registradas**
+
+**-  Variables morfológicas y de condición del macho:** Masa corporal antes y
+después del ensayo (MALE MASS BEFORE/AFTER TRIAL, en mg), anchura
+del cefalotórax como medida de tamaño estructural (MALE CEPH WIDTH, en
+mm) e índice residual de condición corporal (MALE R BODY INDEX,
+calculado como los residuos de la regresión lineal entre la masa corporal y la
+anchura del cefalotórax).
+
+**-  Variables del regalo nupcial y comportamiento:**  Peso inicial de la presa,
+peso total del regalo, peso de la seda utilizada (SILK WEIGHT, en mg; 𝑛 = 30
+observaciones válidas tras excluir los 4 casos en los que no fue posible
+separar físicamente la seda de la presa), pérdida de peso de la presa tras la
+manipulación (PREY WEIGHT LOSS, en mg), tiempo de latencia desde la
+captura hasta el inicio de la envoltura (LATENCY TO WRAP, en s) y duración
+total de la envoltura (TOT WRAPPING DURATION, en s).
+
+**Análisis estadístico en R**
+El procesamiento de los datos y los análisis estadísticos se realizaron en R
+utilizando los paquetes dplyr y ggplot2:
+
+**Procesamiento y visualización:** Estandarización de variables (rename,
+mutate, relocate, select) y representación gráfica de distribuciones y ajustes
+mediante diagramas de cajas con dispersión de puntos (geom_boxplot +
+geom_jitter) y rectas de regresión (geom_smooth).
+
+
+**Contraste de medias:**Aplicación de pruebas t de Welch para dos muestras
+independientes (t.test) comparando los grupos Bajo alimento y Bien
+alimentado.
+
+
+**Modelización lineal (lm):** Ajuste de modelos de regresión lineal simple para
+analizar la relación entre la masa inicial del macho, la anchura del cefalotórax
+y el tratamiento alimenticio.
+
+**Modelización lineal generalizada (glm):**Ajuste de modelos de regresión
+logística (family = "binomial"), estableciendo "Bajo alimento" como categoría
+de referencia mediante relevel(), y evaluando su rendimiento mediante los
+Odds Ratios porcentuales (exp(coef) - 1) * 100, el Criterio de Información de
+Akaike (AIC), las matrices de confusión (table) y la precisión clasificatoria
+(acc) con umbral de probabilidad 𝑝 ≥ 0. 50.
+
+
+# **Análisis Exploratorio**
+
+# **Transformación de los Datos**
+
+# **Análisis Descriptivo**
+
+# **Comparación de Medias**
+
+# **Test de Independencia**
+
+# **Modelización**
+
+# **Modelos Lineales Generalizados**
+
+# **Selección de Modelos**
+
+# **Discusión**
+
+# **Conclusión**
+
+Los resultados obtenidos permiten validar la hipótesis biológica planteada: en
+Pisaura mirabilis, la disponibilidad previa de alimento determina de manera
+significativa tanto la condición somática del macho como su capacidad de inversión
+en la síntesis de seda durante la elaboración de los regalos nupciales.
+
+**1.  Efecto de la dieta y del tamaño estructural sobre la masa corporal:** Efecto de la dieta y del tamaño estructural sobre la masa corporal:
+Aunque el tamaño estructural del individuo (anchura del cefalotórax)
+constituye el principal determinante alométrico del peso corporal (
+𝐹 , , , con un incremento medio de
+1,32 = 98. 15 𝑝 = 2. 85 × 10
+−11 𝑅
+2 = 0. 7541
++ 54. 55mg/mm), el contraste t de Student confirma que el régimen
+alimenticio genera diferencias estadísticamente significativas en la masa
+inicial de los machos (𝑝 = 0. 0098), alcanzando mayor peso aquellos
+sometidos a una dieta abundante (WF).
+
+**2.  Inversión genética en seda y condición física:** La producción de seda
+está directamente limitada por el estado nutricional y las reservas corporales
+del macho. Los individuos bien alimentados depositan más del doble de seda
+de media que los machos con restricción dietética (0. 1187mg frente a
+0. 0453mg; 𝑝 = 0. 0085). De forma coherente, la regresión lineal simple
+demuestra que los machos de mayor masa invierten significativamente más
+seda en envolver la presa (𝐹 , , ),
+1,28 = 8. 24 𝑝 = 0. 0077 𝑅
+2 = 0. 2275
+incrementando la cantidad en + 0. 00157mg por cada miligramo adicional de
+peso corporal.
+
+
+**3.  Capacidad predictiva de los modelos logísticos (glm):**La masa corporal
+inicial resulta un predictor significativo del tratamiento nutricional al que
+pertenece el macho (Modelo1: β = 0. 0432, 𝑝 = 0. 0354), aumentando un 
+4.42 las probabilidades relativas (odds) de pertenecer al grupo
+bien alimentado por cada miligramo adicional, efecto que se mantiene
+significativo incluso al controlar por el tamaño estructural (Modelo2:
+𝑝 = 0. 0488, 7.33). Mientras que el Modelo1 es el más
+parsimonioso según el criterio de Akaike (AIC = 39. 11), la combinación de
+masa, anchura del cefalotórax y latencia de envoltura (Modelo3) maximiza la
+precisión clasificatoria hasta el 76.5 (26/34 individuos
+correctamente clasificados).
+
+
+
+
+
+# **R Markdown**
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
