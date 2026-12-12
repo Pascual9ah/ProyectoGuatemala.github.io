@@ -12,24 +12,25 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(
+	echo = FALSE,
+	message = FALSE,
+	warning = FALSE
+)
 ```
 
 # **Índice**
-1. Introducción\
-2. Objetivos\
-3. Hipótesis\
-4. Materiales y métodos\
-5. Análisis exploratorio\
-6. Transformación de los datos\
-7. Análisis descriptivo\
-8. Comparación de medias\
-9. Test de independencia\
-10. Modelización\
-11. Modelos lineales generalizados\
-12. Selección de modelos\ 
-13. Discusión \
-14. Conclusión
+1. Indice\
+2. Introducción\
+3. Objetivos\
+4. Hipótesis\
+5. Materiales y métodos\
+6. Análisis estadístico
+6.1 Test de independencia\
+6.2 Modelización\
+6.3 Modelos lineales generalizados\
+7. Discusión \
+8. Conclusión \
 
 
 
@@ -38,6 +39,7 @@ knitr::opts_chunk$set(echo = TRUE)
 # **Objetivos**
 
 # **Hipótesis**
+En la araña *Pisaura mirabilis*, los machos cortejan a las hembras ofreciéndoles regalos nupciales consistentes en una presa envuelta en seda; sin embargo, en ocasiones adoptan tácticas de engaño (consumiendo parte de la presa o envolviendo restos sin valor nutritivo con múltiples capas de seda para retrasar su detección). Por ello, se parte de la hipótesis biológica de que la disponibilidad previa de alimento determina positivamente el estado físico del macho y su capacidad de inversión en el cortejo, esperando que los machos bien alimentados presenten mayor masa corporal, mejor condición y mayor producción de seda que los sometidos a restricción dietética. 
 
 # **Materiales y Métodos**
 
@@ -103,22 +105,204 @@ Odds Ratios porcentuales (exp(coef) - 1) * 100, el Criterio de Información de
 Akaike (AIC), las matrices de confusión (table) y la precisión clasificatoria
 (acc) con umbral de probabilidad 𝑝 ≥ 0. 50.
 
+# Análisis Estadístico
 
-# **Análisis Exploratorio**
+```{r carga-datos, message=FALSE, warning=FALSE}
+# Cargar librerías
+library(dplyr)
+library(ggplot2)
 
-# **Transformación de los Datos**
+# Cargar base de datos
+spider_data <- read.csv("spider-lab-gifts.csv")
 
-# **Análisis Descriptivo**
+# Procesamiento y selección de variables
+spider_pr <- spider_data %>% 
+  rename("masa_inicial" = 9,
+         "cefalotorax" = 10,
+         "latencia" = 12,
+         "peso_seda" = 6) %>% 
+  mutate(tratamiento = ifelse(FOOD.TREATMENT == "WF", 1, 0),
+         tratamiento_etiqueta = as.factor(ifelse(tratamiento == 0, "Bajo alimento", "Bien alimentado"))) %>% 
+  relocate(c(tratamiento, tratamiento_etiqueta), .after = FOOD.TREATMENT) %>% 
+  select(MALE.ID:tratamiento_etiqueta, masa_inicial, cefalotorax, latencia, peso_seda)
+```
 
-# **Comparación de Medias**
+## **Masa inicial**
+Planteamiento de hipótesis:
+# **H0**: No hay diferencia en la masa inicial media entre los grupos Bajo alimento y Bien alimentado.
+# **H1**: Sí existe diferencia significativa en la masa inicial media entre ambos tratamientos alimenticios.
 
-# **Test de Independencia**
+```{r t.test masa}
+condition <- spider_pr %>% 
+  pull(tratamiento_etiqueta)
 
-# **Modelización**
+masa <- spider_pr %>% 
+  pull(masa_inicial)
 
-# **Modelos Lineales Generalizados**
+masa_by_condition <- t.test(masa ~ condition)
+masa_by_condition
+```
 
-# **Selección de Modelos**
+Masa inicial (masa by condition): Se obtiene un estadístico con p-valor=0.0098 .Al ser menor que el nivel de significación (0.05), se rechaza la hipótesis nula (H0) y se acepta la hipótesis alternativa (H1) por lo que existe una diferencia estadísticamente significativa en la masa inicial media entre ambos tratamientos. 
+
+
+```{r grafica masa}
+
+spider_pr %>% 
+  ggplot(aes(x = tratamiento_etiqueta, y = masa_inicial, color = tratamiento_etiqueta)) + 
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) + 
+  geom_jitter(width = 0.3, alpha = 0.4) + 
+  labs(x = "", y = "masa inicial del macho (mg)") +
+  theme(legend.position = "none")
+```
+
+
+
+Con el fin de evaluar en qué medida el peso corporal depende de las dimensiones morfológicas de cada individuo, se ajustó un modelo de regresión lineal simple (lm) tomando la masa corporal inicial del macho (masa_inicial) como variable respuesta y la anchura del cefalotórax (cefalotorax) como predictor numérico continuo, cuantificando así la relación alométrica entre el tamaño estructural y la masa del ejemplar. 
+
+
+```{r variablenumerica_masa}
+spider_pr %>% 
+  ggplot(aes(x = cefalotorax, y = masa_inicial)) + 
+  geom_jitter() + 
+  ggtitle("Male mass distribution") + 
+  labs(x = "cefalotórax (mm)", y = "masa inicial (mg)") +
+  geom_smooth(method = "lm", se = TRUE, col = "red")
+
+# Fit regression model
+masa_by_cef_model <- lm(masa_inicial ~ cefalotorax, data = spider_pr)
+summary(masa_by_cef_model)
+coef(masa_by_cef_model)
+broom::tidy(masa_by_cef_model)
+```
+
+El modelo de regresión lineal demuestra una relación positiva y altamente significativa entre la anchura del cefalotórax y la masa corporal inicial del macho (F1,32=98.15, p=2.8510-11). En concreto, por cada milímetro adicional de anchura del cefalotórax, la masa del macho aumenta en promedio 54.55mg. El coeficiente de determinación (R2=0.7541) indica que el tamaño estructural explica por sí solo el 75.41% de la variación total en el peso de los individuos. 
+
+
+## **Peso de la seda**
+Planteamiento de hipótesis:
+ **H0**: No hay diferencia en el peso de la seda  entre los grupos Bajo alimento y Bien alimentado.
+ **H1**: Sí existe diferencia significativa  en el peso de la  seda  entre ambos tratamientos alimenticios.
+
+```{r presure, echo=FALSE, message=TRUE, paged.print=TRUE}
+seda <- spider_pr %>% 
+  pull(peso_seda)
+
+seda_by_condition <- t.test(seda ~ condition)
+print(seda_by_condition)
+```
+
+Peso de la seda (seda by condition):Se obtiene un p-valor=0.0085 . Igualmente se rechaza la hipótesis nula (para el contraste análogo sobre la seda), demostrando que la dieta influye significativamente en la producción de seda: el grupo Bien alimentado produce más del doble de seda de media (0.1187) en comparación con el grupo Bajo alimento (0.0453).
+
+```{r message=TRUE, paged.print=TRUE}
+spider_pr %>% 
+  ggplot(aes(x = tratamiento_etiqueta, y = peso_seda, col = tratamiento_etiqueta)) + 
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) + 
+  geom_jitter(width = 0.3, alpha = 0.4) + 
+  labs(x = "", y = "peso de la seda (mg)") +
+  theme(legend.position = "none")
+```
+
+Además del efecto del régimen alimenticio, se evaluó si la condición física individual del macho influye directamente en su inversión en el regalo nupcial. Para ello, se ajustó un modelo de regresión lineal simple (lm) tomando el peso de la seda (peso_seda) como variable respuesta y la masa corporal inicial del macho (masa_inicial) como variable explicativa continua, con el objetivo de determinar si los machos más pesados producen una mayor cantidad de seda. 
+
+
+```{r seda_variablenumerica}
+spider_pr %>% 
+  ggplot(aes(x = masa_inicial, y = peso_seda)) + 
+  geom_jitter() + 
+  ggtitle("Silk weight distribution") + 
+  labs(x = "masa inicial (mg)", y = "silk weight (mg)") +
+  geom_smooth(method = "lm", se = TRUE, col = "red")
+
+# Modelo de regresión
+seda_by_masa_model <- lm(peso_seda ~ masa_inicial, data = spider_pr)
+summary(seda_by_masa_model)
+coef(seda_by_masa_model)
+broom::tidy(seda_by_masa_model)
+```
+
+El modelo de regresión lineal confirma una relación positiva y estadísticamente significativa entre la masa corporal del macho y el peso de la seda depositada (F1,28=8.24, p=0.0077). Concretamente, por cada miligramo adicional de masa inicial, el macho incrementa en promedio 0.00157mg la cantidad de seda utilizada para envolver la presa. El coeficiente de determinación (R2=0.2275) indica que la masa corporal explica por sí sola el 22.75% de la variabilidad observada en el peso de la seda, respaldando que la síntesis de seda está limitada por las reservas energéticas del individuo. 
+
+
+
+## **GLM**
+
+
+```{r preparar-glm}
+# Cambiar la referencia (caso 0 = "Bajo alimento") para modelizar "Bien alimentado"
+spider_pr <- spider_pr %>% 
+  mutate(tratamiento_etiqueta = relevel(tratamiento_etiqueta, ref = "Bajo alimento"))
+levels(spider_pr$tratamiento_etiqueta)
+```
+
+Modelo 1: tratamiento frente a masa corporal inicial
+
+En este primer modelo univariante se evalúa si la masa corporal inicial del macho permite por sí sola discriminar entre ambos tratamientos alimenticios.
+
+```{r glm-modelo1}
+model1 <- glm(data = spider_pr, tratamiento_etiqueta ~ masa_inicial, family = "binomial")
+summary(model1)
+aic1 <- AIC(model1)
+
+# Interpretación del modelo (Odds ratio)
+(exp(coef(model1)[2]) - 1) * 100
+
+# Estima la probabilidad de pertenecer al grupo Bien alimentado
+pred_prob <- predict(model1, spider_pr, type = "response")
+spider_pr <- spider_pr %>% 
+  mutate(tratamiento_pred = ifelse(pred_prob >= 0.5, "Bien alimentado", "Bajo alimento"))
+table(observacion = spider_pr$tratamiento_etiqueta, modelo = spider_pr$tratamiento_pred)
+acc1 <- mean(spider_pr$tratamiento_etiqueta == spider_pr$tratamiento_pred)
+acc1
+```
+
+La masa inicial muestra un efecto positivo y estadísticamente significativo ($\beta = 0.0432$, $z = 2.103$, $p = 0.0354$). Por cada miligramo adicional de masa corporal, las probabilidades relativas (*odds*) de pertenecer al grupo Bien alimentado aumentan un $4.42\text{ \%}$. El modelo obtiene el mejor ajuste según el criterio de Akaike ($\text{AIC} = 39.11$) y clasifica correctamente al $67.6\text{ \%}$ de los individuos ($23/34$).
+
+Modelo 2: tratamiento frente a masa inicial y anchura del cefalotórax
+
+En el segundo modelo se incorpora la anchura del cefalotórax para analizar el efecto de la masa corporal controlando por el tamaño estructural del macho.
+
+```{r glm-modelo2}
+model2 <- glm(data = spider_pr, 
+              tratamiento_etiqueta ~ masa_inicial + cefalotorax, 
+              family = "binomial")
+summary(model2)
+aic2 <- AIC(model2)
+coef(model2)
+(exp(coef(model2)[2]) - 1) * 100
+(exp(coef(model2)[3]) - 1) * 100
+
+pred_prob <- predict(model2, spider_pr, type = "response")
+spider_pr <- spider_pr %>% 
+  mutate(tratamiento_pred = ifelse(pred_prob >= 0.5, "Bien alimentado", "Bajo alimento"))
+table(verdad = spider_pr$tratamiento_etiqueta, modelo = spider_pr$tratamiento_pred)
+acc2 <- mean(spider_pr$tratamiento_etiqueta == spider_pr$tratamiento_pred)
+acc2
+```
+
+Al mantener constante el tamaño estructural, la masa inicial conserva su efecto positivo y significativo ($\beta = 0.0707$, $z = 1.971$, $p = 0.0488$; incremento de *odds* del $7.33\text{ \%}$ por miligramo), mientras que la anchura del cefalotórax no resulta significativa ($\beta = -2.0079$, $z = -0.956$, $p = 0.3389$). Aunque el AIC sube ligeramente por la penalización de añadir una variable ($\text{AIC} = 40.13$), la precisión clasificatoria mejora hasta el $73.5\text{ \%}$ ($25/34$ aciertos).
+
+Modelo 3: tratamiento frente a masa inicial, anchura del cefalotórax y latencia de envoltura
+
+Finalmente, se añade la latencia hasta iniciar la envoltura del regalo (`latencia`) para comprobar si combinar rasgos morfológicos y comportamentales incrementa la capacidad predictiva del modelo.
+
+```{r glm-modelo3}
+model3 <- glm(data = spider_pr, 
+              tratamiento_etiqueta ~ masa_inicial + cefalotorax + latencia, 
+              family = "binomial")
+summary(model3)
+aic3 <- AIC(model3)
+
+pred_prob <- predict(model3, spider_pr, type = "response")
+spider_pr <- spider_pr %>% 
+  mutate(tratamiento_pred = ifelse(pred_prob >= 0.5, "Bien alimentado", "Bajo alimento"))
+table(verdad = spider_pr$tratamiento_etiqueta, modelo = spider_pr$tratamiento_pred)
+acc3 <- mean(spider_pr$tratamiento_etiqueta == spider_pr$tratamiento_pred)
+acc3
+```
+
+Ninguna de las variables alcanza significación individual estricta al incluirse conjuntamente (`masa_inicial`: $p = 0.0569$; `cefalotorax`: $p = 0.3685$; `latencia`: $p = 0.3750$), y el AIC aumenta a $41.26$, lo que confirma que el Modelo 1 es el más parsimonioso. No obstante, este tercer modelo alcanza la mayor tasa de acierto global de toda la serie con un $76.5\text{ \%}$ de precisión ($26/34$ individuos bien clasificados).
+
 
 # **Discusión**
 
@@ -170,22 +354,3 @@ correctamente clasificados).
 
 
 
-# **R Markdown**
-
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
-```
-
-## Including Plots
-
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
-
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
