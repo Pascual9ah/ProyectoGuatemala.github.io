@@ -1,7 +1,7 @@
 ---
 title: "Influencia del estado nutricional y la condición corporal de los machos de Pisaura mirabilis sobre la elaboración de regalos nupciales
 "
-author: "José María Alejandre García, Pascual Álvarez Hidalgo, Javier Laino"
+author: "José María Alejandre García, Pascual Álvarez Hidalgo, Javier Laino Márquez"
 date: "`r Sys.Date()`"
 output: 
  html_document: 
@@ -35,8 +35,37 @@ knitr::opts_chunk$set(
 
 
 # **Introducción**
+La selección sexual favorece el desarrollo de diferentes estrategias reproductivas que permiten a los individuos aumentar sus posibilidades de apareamiento. Entre estas estrategias se encuentra la entrega de regalos nupciales, un comportamiento presente en diferentes grupos de artrópodos, especialmente en determinados insectos y arácnidos.
+
+En la especie *Pisaura mirabilis*, los machos ofrecen a las hembras presas envueltas en seda durante el cortejo. Estos regalos constituyen un recurso alimenticio para las hembras y pueden favorecer la aceptación del apareamiento.
+
+Sin embargo, algunos machos pueden desarrollar estrategias reproductivas engañosas, ofreciendo presas parcialmente consumidas, restos de insectos o materiales sin valor nutricional. En este caso, la hembra no lo puede detectar directamente, ya que el recubrimiento con seda puede dificultar la evaluación del contenido del regalo.
+
+La producción de seda y la captura de presas requieren una inversión de recursos y energía, por lo que la condición corporal y el estado nutricional de los machos podrían influir en la elaboración de estos regalos.
+
+Ghislandi et al. (2017) investigaron si los machos modificaban su inversión en seda en función del valor nutricional de los regalos y si este comportamiento dependía de su condición corporal y alimentación.
+
+Nuestro trabajo consiste en analizar los datos correspondientes al experimento realizado por Ghislandi et al. (2017).
 
 # **Objetivos**
+
+**Objetivo general**
+
+Analizar la influencia del estado nutricional y de las características corporales de los machos de *Pisaura mirabilis* sobre la inversión en seda durante la elaboración de los regalos nupciales, mediante el tratamiento y análisis estadístico de datos experimentales en RStudio.
+
+**Objetivos específicos**
+
+*·* Evaluar la existencia de diferencias significativas en la masa corporal inicial de los machos sometidos a diferentes tratamientos alimenticios.
+
+*·* Analizar la relación entre la anchura del cefalotórax y la masa corporal de los individuos.
+
+*·* Determinar si la disponibilidad de alimento influye en la cantidad de seda empleada en la elaboración de los regalos nupciales.
+
+*·* Estudiar la relación entre la masa corporal inicial del macho y el peso de la seda utilizada.
+
+*·* Evaluar, mediante modelos lineales generalizados (GLM), la capacidad de las variables morfológicas y comportamentales para predecir el tratamiento alimenticio al que pertenecen los individuos.
+
+*·* Representar gráficamente los resultados obtenidos para facilitar su interpretación biológica.
 
 # **Hipótesis**
 En la araña *Pisaura mirabilis*, los machos cortejan a las hembras ofreciéndoles regalos nupciales consistentes en una presa envuelta en seda; sin embargo, en ocasiones adoptan tácticas de engaño (consumiendo parte de la presa o envolviendo restos sin valor nutritivo con múltiples capas de seda para retrasar su detección). Por ello, se parte de la hipótesis biológica de que la disponibilidad previa de alimento determina positivamente el estado físico del macho y su capacidad de inversión en el cortejo, esperando que los machos bien alimentados presenten mayor masa corporal, mejor condición y mayor producción de seda que los sometidos a restricción dietética. 
@@ -46,7 +75,7 @@ En la araña *Pisaura mirabilis*, los machos cortejan a las hembras ofreciéndol
 **Diseño experimental y obtención de datos**
 
 Se analizaron los datos experimentales publicados por Ghislandi et al. (2017) sobre
-Pisaura mirabilis (𝑁 = 34 machos adultos de edad homogénea), mantenidos en
+*Pisaura mirabilis* (𝑁 = 34 machos adultos de edad homogénea), mantenidos en
 laboratorio bajo dos regímenes alimenticios (FOOD TREATMENT):
 
 **-  Grupo bien alimentado (WF/ High Food):** 𝑛 = 24 machos alimentados con
@@ -305,11 +334,28 @@ Ninguna de las variables alcanza significación individual estricta al incluirse
 
 
 # **Discusión**
+Los resultados obtenidos muestran que la disponibilidad de alimento está relacionada tanto con la masa corporal de los machos de *Pisaura mirabilis* como con la cantidad de seda utilizada durante la elaboración de los regalos nupciales. Estos resultados respaldan parcialmente la hipótesis biológica planteada inicialmente, según la cual los individuos con una mayor disponibilidad de recursos pueden realizar una mayor inversión en determinados comportamientos reproductivos.
+
+Las diferencias significativas observadas en la masa corporal inicial entre ambos tratamientos alimenticios reflejan la importancia de la disponibilidad de alimento sobre el estado físico de los individuos. Sin embargo, la masa corporal también se encuentra estrechamente relacionada con la anchura del cefalotórax, por lo que las diferencias de peso entre los machos no pueden atribuirse exclusivamente al estado nutricional. Es necesario tener en cuenta el tamaño estructural de los individuos al interpretar su condición corporal.
+
+Por otro lado, los machos bien alimentados emplearon una cantidad de seda considerablemente superior a la de aquellos sometidos a restricción alimenticia. Este resultado es compatible con la existencia de limitaciones energéticas asociadas a la producción de seda, de manera que los individuos con mayor disponibilidad de recursos podrían destinar una mayor proporción de estos a la preparación del regalo nupcial.
+
+Asimismo, la relación positiva entre la masa corporal inicial y el peso de la seda indica que los machos de mayor masa tienden a invertir más en la envoltura de las presas. No obstante, la masa corporal únicamente explica una parte de la variabilidad observada, lo que sugiere que existen otros factores morfológicos, fisiológicos o comportamentales que también pueden intervenir en la elaboración del regalo.
+
+Estos resultados pueden relacionarse con los obtenidos por Ghislandi et al. (2017), quienes destacaron la importancia de la seda en las estrategias reproductivas de *Pisaura mirabilis*. Sin embargo, dichos autores observaron que la elaboración de regalos sin valor nutricional no dependía necesariamente de una mala condición corporal o de una disponibilidad reducida de alimento, sino que podía constituir una estrategia alternativa para reducir los costes reproductivos. Por tanto, una menor inversión en seda no implica necesariamente la adopción de comportamientos de engaño.
+
+En cuanto a los modelos lineales generalizados, la masa corporal inicial presentó una mayor utilidad para discriminar entre los tratamientos alimenticios. La incorporación de variables adicionales permitió aumentar el porcentaje de individuos correctamente clasificados, aunque también incrementó la complejidad de los modelos. El primer modelo presentó el menor valor de AIC, por lo que proporcionó el mejor equilibrio entre ajuste y complejidad de los tres modelos evaluados. No obstante, la capacidad predictiva debe interpretarse con cautela, ya que los modelos fueron evaluados utilizando los mismos datos empleados para su ajuste.
+
+Entre las principales limitaciones del estudio se encuentran el reducido tamaño muestral, la diferencia en el número de individuos entre los tratamientos alimenticios y la ausencia de algunas observaciones correspondientes al peso de la seda. Además, al tratarse de datos obtenidos en condiciones de laboratorio, los resultados podrían no reflejar completamente la variabilidad existente en las poblaciones naturales.
+
+Desde una perspectiva biológica, sería interesante ampliar el análisis incorporando otras variables relacionadas con la calidad del regalo nupcial, el consumo previo de la presa y la duración de la envoltura, así como estudiar su relación con el éxito reproductivo. 
+
+Esto permitiría comprender mejor cómo la disponibilidad de recursos condiciona las estrategias reproductivas de los machos de esta especie.
 
 # **Conclusión**
 
 Los resultados obtenidos permiten validar la hipótesis biológica planteada: en
-Pisaura mirabilis, la disponibilidad previa de alimento determina de manera
+*Pisaura mirabilis*, la disponibilidad previa de alimento determina de manera
 significativa tanto la condición somática del macho como su capacidad de inversión
 en la síntesis de seda durante la elaboración de los regalos nupciales.
 
