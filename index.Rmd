@@ -1,6 +1,5 @@
 ---
-title: "Influencia del estado nutricional y la condición corporal de los machos de Pisaura mirabilis sobre la elaboración de regalos nupciales
-"
+title: "Influencia del estado nutricional y la condición corporal de los machos de ***Pisaura mirabilis*** sobre la elaboración de regalos nupciales"
 author: "José María Alejandre García, Pascual Álvarez Hidalgo, Javier Laino Márquez"
 date: "`r Sys.Date()`"
 output: 
@@ -9,7 +8,19 @@ output:
    number_sections: true
  github_document:
    html_preview: false
+editor_options: 
+  markdown: 
+    wrap: 72
+bibliography: references.bib
 ---
+
+<style>
+body {
+  text-align: justify;
+}
+</style>
+
+
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
@@ -19,120 +30,153 @@ knitr::opts_chunk$set(
 )
 ```
 
-# **Índice**
-1. Indice\
-2. Introducción\
-3. Objetivos\
-4. Hipótesis\
-5. Materiales y métodos\
-6. Análisis estadístico
-6.1 Test de independencia\
-6.2 Modelización\
-6.3 Modelos lineales generalizados\
-7. Discusión \
-8. Conclusión \
-
-
-
 # **Introducción**
-La selección sexual favorece el desarrollo de diferentes estrategias reproductivas que permiten a los individuos aumentar sus posibilidades de apareamiento. Entre estas estrategias se encuentra la entrega de regalos nupciales, un comportamiento presente en diferentes grupos de artrópodos, especialmente en determinados insectos y arácnidos.
 
-En la especie *Pisaura mirabilis*, los machos ofrecen a las hembras presas envueltas en seda durante el cortejo. Estos regalos constituyen un recurso alimenticio para las hembras y pueden favorecer la aceptación del apareamiento.
+La selección sexual favorece el desarrollo de diferentes estrategias
+reproductivas que permiten a los individuos aumentar sus posibilidades
+de apareamiento. Entre estas estrategias se encuentra la entrega de
+regalos nupciales, un comportamiento presente en diferentes grupos de
+artrópodos, especialmente en determinados insectos y arácnidos.
 
-Sin embargo, algunos machos pueden desarrollar estrategias reproductivas engañosas, ofreciendo presas parcialmente consumidas, restos de insectos o materiales sin valor nutricional. En este caso, la hembra no lo puede detectar directamente, ya que el recubrimiento con seda puede dificultar la evaluación del contenido del regalo.
+En la especie ***Pisaura mirabilis***, los machos ofrecen a las hembras
+presas envueltas en seda durante el cortejo. Estos regalos constituyen
+un recurso alimenticio para las hembras y pueden favorecer la aceptación
+del apareamiento.
 
-La producción de seda y la captura de presas requieren una inversión de recursos y energía, por lo que la condición corporal y el estado nutricional de los machos podrían influir en la elaboración de estos regalos.
+Sin embargo, algunos machos pueden desarrollar estrategias reproductivas
+engañosas, ofreciendo presas parcialmente consumidas, restos de insectos
+o materiales sin valor nutricional. En este caso, la hembra no lo puede
+detectar directamente, ya que el recubrimiento con seda puede dificultar
+la evaluación del contenido del regalo.
 
-Ghislandi et al. (2017) investigaron si los machos modificaban su inversión en seda en función del valor nutricional de los regalos y si este comportamiento dependía de su condición corporal y alimentación.
+La producción de seda y la captura de presas requieren una inversión de
+recursos y energía, por lo que la condición corporal y el estado
+nutricional de los machos podrían influir en la elaboración de estos
+regalos.
 
-Nuestro trabajo consiste en analizar los datos correspondientes al experimento realizado por Ghislandi et al. (2017).
+Ghislandi et al. (2017) investigaron si los machos modificaban su
+inversión en seda en función del valor nutricional de los regalos y si
+este comportamiento dependía de su condición corporal y alimentación.
+
+Nuestro trabajo consiste en analizar los datos correspondientes al
+experimento realizado por Ghislandi et al. (2017).
+
+<div align="center">
+
+![**Figura 1.** Hembra izquierda, macho
+derecha](4179dfa8-cd42-4baf-91c1-e505e26284be_703x405.jpg)
+
+</div>
 
 # **Objetivos**
 
 **Objetivo general**
 
-Analizar la influencia del estado nutricional y de las características corporales de los machos de *Pisaura mirabilis* sobre la inversión en seda durante la elaboración de los regalos nupciales, mediante el tratamiento y análisis estadístico de datos experimentales en RStudio.
+Analizar la influencia del estado nutricional y de las características
+corporales de los machos de ***Pisaura mirabilis*** sobre la inversión
+en seda durante la elaboración de los regalos nupciales, mediante el
+tratamiento y análisis estadístico de datos experimentales en RStudio.
 
 **Objetivos específicos**
 
-*·* Evaluar la existencia de diferencias significativas en la masa corporal inicial de los machos sometidos a diferentes tratamientos alimenticios.
+*·* Evaluar la existencia de diferencias significativas en la masa
+corporal inicial de los machos sometidos a diferentes tratamientos
+alimenticios.
 
-*·* Analizar la relación entre la anchura del cefalotórax y la masa corporal de los individuos.
+*·* Analizar la relación entre la anchura del cefalotórax y la masa
+corporal de los individuos.
 
-*·* Determinar si la disponibilidad de alimento influye en la cantidad de seda empleada en la elaboración de los regalos nupciales.
+*·* Determinar si la disponibilidad de alimento influye en la cantidad
+de seda empleada en la elaboración de los regalos nupciales.
 
-*·* Estudiar la relación entre la masa corporal inicial del macho y el peso de la seda utilizada.
+*·* Estudiar la relación entre la masa corporal inicial del macho y el
+peso de la seda utilizada.
 
-*·* Evaluar, mediante modelos lineales generalizados (GLM), la capacidad de las variables morfológicas y comportamentales para predecir el tratamiento alimenticio al que pertenecen los individuos.
+*·* Evaluar, mediante modelos lineales generalizados (GLM), la capacidad
+de las variables morfológicas y comportamentales para predecir el
+tratamiento alimenticio al que pertenecen los individuos.
 
-*·* Representar gráficamente los resultados obtenidos para facilitar su interpretación biológica.
+*·* Representar gráficamente los resultados obtenidos para facilitar su
+interpretación biológica.
 
 # **Hipótesis**
-En la araña *Pisaura mirabilis*, los machos cortejan a las hembras ofreciéndoles regalos nupciales consistentes en una presa envuelta en seda; sin embargo, en ocasiones adoptan tácticas de engaño (consumiendo parte de la presa o envolviendo restos sin valor nutritivo con múltiples capas de seda para retrasar su detección). Por ello, se parte de la hipótesis biológica de que la disponibilidad previa de alimento determina positivamente el estado físico del macho y su capacidad de inversión en el cortejo, esperando que los machos bien alimentados presenten mayor masa corporal, mejor condición y mayor producción de seda que los sometidos a restricción dietética. 
+
+En la araña ***Pisaura mirabilis***, los machos cortejan a las hembras
+ofreciéndoles regalos nupciales consistentes en una presa envuelta en
+seda; sin embargo, en ocasiones adoptan tácticas de engaño (consumiendo
+parte de la presa o envolviendo restos sin valor nutritivo con múltiples
+capas de seda para retrasar su detección). Por ello, se parte de la
+hipótesis biológica de que la disponibilidad previa de alimento
+determina positivamente el estado físico del macho y su capacidad de
+inversión en el cortejo, esperando que los machos bien alimentados
+presenten mayor masa corporal, mejor condición y mayor producción de
+seda que los sometidos a restricción dietética.
 
 # **Materiales y Métodos**
 
 **Diseño experimental y obtención de datos**
 
-Se analizaron los datos experimentales publicados por Ghislandi et al. (2017) sobre
-*Pisaura mirabilis* (𝑁 = 34 machos adultos de edad homogénea), mantenidos en
-laboratorio bajo dos regímenes alimenticios (FOOD TREATMENT):
+Se analizaron los datos experimentales publicados por Ghislandi et al.
+(2017) sobre ***Pisaura mirabilis*** (𝑁 = 34 machos adultos de edad
+homogénea), mantenidos en laboratorio bajo dos regímenes alimenticios
+(FOOD TREATMENT):
 
-**-  Grupo bien alimentado (WF/ High Food):** 𝑛 = 24 machos alimentados con
-dos insectos por semana.
+**- Grupo bien alimentado (WF/ High Food):** 𝑛 = 24 machos alimentados
+con dos insectos por semana.
 
-**-  Grupo bajo alimento (LF/ Low Food):**  𝑛 = 10 machos sometidos a
+**- Grupo bajo alimento (LF/ Low Food):** 𝑛 = 10 machos sometidos a
 restricción dietética (un insecto por semana).
 
-Para estimular la conducta de cortejo y preparación del regalo nupcial, cada macho
-fue introducido en un recipiente pequeño que previamente había albergado una
-hembra sexualmente receptiva, proporcionándole una ninfa viva de grillo como
-presa. Si el macho no capturaba la presa en un margen de 20 minutos o no la
-envolvía en seda, el ensayo se daba por finalizado y se repetía al día siguiente,
-registrando el número de intento (N TRIAL, valores de 1 a 3)
+Para estimular la conducta de cortejo y preparación del regalo nupcial,
+cada macho fue introducido en un recipiente pequeño que previamente
+había albergado una hembra sexualmente receptiva, proporcionándole una
+ninfa viva de grillo como presa. Si el macho no capturaba la presa en un
+margen de 20 minutos o no la envolvía en seda, el ensayo se daba por
+finalizado y se repetía al día siguiente, registrando el número de
+intento (N TRIAL, valores de 1 a 3)
 
 **Variables Registradas**
 
-**-  Variables morfológicas y de condición del macho:** Masa corporal antes y
-después del ensayo (MALE MASS BEFORE/AFTER TRIAL, en mg), anchura
-del cefalotórax como medida de tamaño estructural (MALE CEPH WIDTH, en
-mm) e índice residual de condición corporal (MALE R BODY INDEX,
-calculado como los residuos de la regresión lineal entre la masa corporal y la
-anchura del cefalotórax).
+**- Variables morfológicas y de condición del macho:** Masa corporal
+antes y después del ensayo (MALE MASS BEFORE/AFTER TRIAL, en mg),
+anchura del cefalotórax como medida de tamaño estructural (MALE CEPH
+WIDTH, en mm) e índice residual de condición corporal (MALE R BODY
+INDEX, calculado como los residuos de la regresión lineal entre la masa
+corporal y la anchura del cefalotórax).
 
-**-  Variables del regalo nupcial y comportamiento:**  Peso inicial de la presa,
-peso total del regalo, peso de la seda utilizada (SILK WEIGHT, en mg; 𝑛 = 30
-observaciones válidas tras excluir los 4 casos en los que no fue posible
-separar físicamente la seda de la presa), pérdida de peso de la presa tras la
-manipulación (PREY WEIGHT LOSS, en mg), tiempo de latencia desde la
-captura hasta el inicio de la envoltura (LATENCY TO WRAP, en s) y duración
-total de la envoltura (TOT WRAPPING DURATION, en s).
+**- Variables del regalo nupcial y comportamiento:** Peso inicial de la
+presa, peso total del regalo, peso de la seda utilizada (SILK WEIGHT, en
+mg; 𝑛 = 30 observaciones válidas tras excluir los 4 casos en los que no
+fue posible separar físicamente la seda de la presa), pérdida de peso de
+la presa tras la manipulación (PREY WEIGHT LOSS, en mg), tiempo de
+latencia desde la captura hasta el inicio de la envoltura (LATENCY TO
+WRAP, en s) y duración total de la envoltura (TOT WRAPPING DURATION, en
+s).
 
-**Análisis estadístico en R**
-El procesamiento de los datos y los análisis estadísticos se realizaron en R
-utilizando los paquetes dplyr y ggplot2:
+**Análisis estadístico en R** El procesamiento de los datos y los
+análisis estadísticos se realizaron en R utilizando los paquetes dplyr y
+ggplot2:
 
 **Procesamiento y visualización:** Estandarización de variables (rename,
-mutate, relocate, select) y representación gráfica de distribuciones y ajustes
-mediante diagramas de cajas con dispersión de puntos (geom_boxplot +
-geom_jitter) y rectas de regresión (geom_smooth).
+mutate, relocate, select) y representación gráfica de distribuciones y
+ajustes mediante diagramas de cajas con dispersión de puntos
+(geom_boxplot + geom_jitter) y rectas de regresión (geom_smooth).
 
+**Contraste de medias:**Aplicación de pruebas t de Welch para dos
+muestras independientes (t.test) comparando los grupos Bajo alimento y
+Bien alimentado.
 
-**Contraste de medias:**Aplicación de pruebas t de Welch para dos muestras
-independientes (t.test) comparando los grupos Bajo alimento y Bien
-alimentado.
+**Modelización lineal (lm):** Ajuste de modelos de regresión lineal
+simple para analizar la relación entre la masa inicial del macho, la
+anchura del cefalotórax y el tratamiento alimenticio.
 
-
-**Modelización lineal (lm):** Ajuste de modelos de regresión lineal simple para
-analizar la relación entre la masa inicial del macho, la anchura del cefalotórax
-y el tratamiento alimenticio.
-
-**Modelización lineal generalizada (glm):**Ajuste de modelos de regresión
-logística (family = "binomial"), estableciendo "Bajo alimento" como categoría
-de referencia mediante relevel(), y evaluando su rendimiento mediante los
-Odds Ratios porcentuales (exp(coef) - 1) * 100, el Criterio de Información de
-Akaike (AIC), las matrices de confusión (table) y la precisión clasificatoria
-(acc) con umbral de probabilidad 𝑝 ≥ 0. 50.
+**Modelización lineal generalizada (glm):**Ajuste de modelos de
+regresión logística (family = "binomial"), estableciendo "Bajo alimento"
+como categoría de referencia mediante relevel(), y evaluando su
+rendimiento mediante los Odds Ratios porcentuales (exp(coef) - 1) \*
+100, el Criterio de Información de Akaike (AIC), las matrices de
+confusión (table) y la precisión clasificatoria (acc) con umbral de
+probabilidad 𝑝 ≥ 0. 50.
 
 # Análisis Estadístico
 
@@ -157,9 +201,12 @@ spider_pr <- spider_data %>%
 ```
 
 ## **Masa inicial**
-Planteamiento de hipótesis:
-# **H0**: No hay diferencia en la masa inicial media entre los grupos Bajo alimento y Bien alimentado.
-# **H1**: Sí existe diferencia significativa en la masa inicial media entre ambos tratamientos alimenticios.
+
+Planteamiento de hipótesis:\
+- **Hipótesis nula (H0)**: No hay diferencia en la masa inicial media
+entre los grupos Bajo alimento y Bien alimentado.\
+- **Hipótesis alternativa (H1)**: Sí existe diferencia significativa en
+la masa inicial media entre ambos tratamientos alimenticios.
 
 ```{r t.test masa}
 condition <- spider_pr %>% 
@@ -172,8 +219,11 @@ masa_by_condition <- t.test(masa ~ condition)
 masa_by_condition
 ```
 
-Masa inicial (masa by condition): Se obtiene un estadístico con p-valor=0.0098 .Al ser menor que el nivel de significación (0.05), se rechaza la hipótesis nula (H0) y se acepta la hipótesis alternativa (H1) por lo que existe una diferencia estadísticamente significativa en la masa inicial media entre ambos tratamientos. 
-
+**Masa inicial (masa by condition):** Se obtiene un estadístico con
+**p-valor=0.0098** .Al ser menor que el nivel de significación (0.05),
+se rechaza la hipótesis nula (H0) y se acepta la hipótesis alternativa
+(H1) por lo que existe una diferencia estadísticamente significativa en
+la masa inicial media entre ambos tratamientos.
 
 ```{r grafica masa}
 
@@ -185,10 +235,12 @@ spider_pr %>%
   theme(legend.position = "none")
 ```
 
-
-
-Con el fin de evaluar en qué medida el peso corporal depende de las dimensiones morfológicas de cada individuo, se ajustó un modelo de regresión lineal simple (lm) tomando la masa corporal inicial del macho (masa_inicial) como variable respuesta y la anchura del cefalotórax (cefalotorax) como predictor numérico continuo, cuantificando así la relación alométrica entre el tamaño estructural y la masa del ejemplar. 
-
+Con el fin de evaluar en qué medida el peso corporal depende de las
+dimensiones morfológicas de cada individuo, se ajustó un modelo de
+regresión lineal simple (lm) tomando la masa corporal inicial del macho
+(masa_inicial) como variable respuesta y la anchura del cefalotórax
+(cefalotorax) como predictor numérico continuo, cuantificando así la
+relación alométrica entre el tamaño estructural y la masa del ejemplar.
 
 ```{r variablenumerica_masa}
 spider_pr %>% 
@@ -205,13 +257,21 @@ coef(masa_by_cef_model)
 broom::tidy(masa_by_cef_model)
 ```
 
-El modelo de regresión lineal demuestra una relación positiva y altamente significativa entre la anchura del cefalotórax y la masa corporal inicial del macho (F1,32=98.15, p=2.8510-11). En concreto, por cada milímetro adicional de anchura del cefalotórax, la masa del macho aumenta en promedio 54.55mg. El coeficiente de determinación (R2=0.7541) indica que el tamaño estructural explica por sí solo el 75.41% de la variación total en el peso de los individuos. 
-
+El modelo de regresión lineal demuestra una relación positiva y
+altamente significativa entre la anchura del cefalotórax y la masa
+corporal inicial del macho (F1,32=98.15, p=2.8510-11). En concreto, por
+cada milímetro adicional de anchura del cefalotórax, la masa del macho
+aumenta en promedio 54.55mg. El coeficiente de determinación (R2=0.7541)
+indica que el tamaño estructural explica por sí solo el 75.41% de la
+variación total en el peso de los individuos.
 
 ## **Peso de la seda**
-Planteamiento de hipótesis:
- **H0**: No hay diferencia en el peso de la seda  entre los grupos Bajo alimento y Bien alimentado.
- **H1**: Sí existe diferencia significativa  en el peso de la  seda  entre ambos tratamientos alimenticios.
+
+Planteamiento de hipótesis:\
+- **H0**: No hay diferencia en el peso de la seda entre los grupos Bajo
+alimento y Bien alimentado.\
+- **H1**: Sí existe diferencia significativa en el peso de la seda entre
+ambos tratamientos alimenticios.
 
 ```{r presure, echo=FALSE, message=TRUE, paged.print=TRUE}
 seda <- spider_pr %>% 
@@ -221,19 +281,29 @@ seda_by_condition <- t.test(seda ~ condition)
 print(seda_by_condition)
 ```
 
-Peso de la seda (seda by condition):Se obtiene un p-valor=0.0085 . Igualmente se rechaza la hipótesis nula (para el contraste análogo sobre la seda), demostrando que la dieta influye significativamente en la producción de seda: el grupo Bien alimentado produce más del doble de seda de media (0.1187) en comparación con el grupo Bajo alimento (0.0453).
+Peso de la seda (seda by condition):Se obtiene un p-valor=0.0085 .
+Igualmente se rechaza la hipótesis nula (para el contraste análogo sobre
+la seda), demostrando que la dieta influye significativamente en la
+producción de seda: el grupo Bien alimentado produce más del doble de
+seda de media (0.1187) en comparación con el grupo Bajo alimento
+(0.0453).
 
 ```{r message=TRUE, paged.print=TRUE}
 spider_pr %>% 
   ggplot(aes(x = tratamiento_etiqueta, y = peso_seda, col = tratamiento_etiqueta)) + 
-  geom_boxplot(show.legend = FALSE, outlier.shape = NA) + 
+  geom_boxplot(show.legend = FALSE, outliers.shape = NA) + 
   geom_jitter(width = 0.3, alpha = 0.4) + 
   labs(x = "", y = "peso de la seda (mg)") +
   theme(legend.position = "none")
 ```
 
-Además del efecto del régimen alimenticio, se evaluó si la condición física individual del macho influye directamente en su inversión en el regalo nupcial. Para ello, se ajustó un modelo de regresión lineal simple (lm) tomando el peso de la seda (peso_seda) como variable respuesta y la masa corporal inicial del macho (masa_inicial) como variable explicativa continua, con el objetivo de determinar si los machos más pesados producen una mayor cantidad de seda. 
-
+Además del efecto del régimen alimenticio, se evaluó si la condición
+física individual del macho influye directamente en su inversión en el
+regalo nupcial. Para ello, se ajustó un modelo de regresión lineal
+simple (lm) tomando el peso de la seda (peso_seda) como variable
+respuesta y la masa corporal inicial del macho (masa_inicial) como
+variable explicativa continua, con el objetivo de determinar si los
+machos más pesados producen una mayor cantidad de seda.
 
 ```{r seda_variablenumerica}
 spider_pr %>% 
@@ -250,12 +320,17 @@ coef(seda_by_masa_model)
 broom::tidy(seda_by_masa_model)
 ```
 
-El modelo de regresión lineal confirma una relación positiva y estadísticamente significativa entre la masa corporal del macho y el peso de la seda depositada (F1,28=8.24, p=0.0077). Concretamente, por cada miligramo adicional de masa inicial, el macho incrementa en promedio 0.00157mg la cantidad de seda utilizada para envolver la presa. El coeficiente de determinación (R2=0.2275) indica que la masa corporal explica por sí sola el 22.75% de la variabilidad observada en el peso de la seda, respaldando que la síntesis de seda está limitada por las reservas energéticas del individuo. 
-
-
+El modelo de regresión lineal confirma una relación positiva y
+estadísticamente significativa entre la masa corporal del macho y el
+peso de la seda depositada **(F1,28=8.24, p=0.0077)**. Concretamente,
+por cada miligramo adicional de masa inicial, el macho incrementa en
+promedio **0.00157mg** la cantidad de seda utilizada para envolver la
+presa. El coeficiente de determinación **(R2=0.2275)** indica que la
+masa corporal explica por sí sola el 22.75% de la variabilidad observada
+en el peso de la seda, respaldando que la síntesis de seda está limitada
+por las reservas energéticas del individuo.
 
 ## **GLM**
-
 
 ```{r preparar-glm}
 # Cambiar la referencia (caso 0 = "Bajo alimento") para modelizar "Bien alimentado"
@@ -264,9 +339,11 @@ spider_pr <- spider_pr %>%
 levels(spider_pr$tratamiento_etiqueta)
 ```
 
-Modelo 1: tratamiento frente a masa corporal inicial
+**Modelo 1: tratamiento frente a masa corporal inicial**
 
-En este primer modelo univariante se evalúa si la masa corporal inicial del macho permite por sí sola discriminar entre ambos tratamientos alimenticios.
+En este primer modelo univariante se evalúa si la masa corporal inicial
+del macho permite por sí sola discriminar entre ambos tratamientos
+alimenticios.
 
 ```{r glm-modelo1}
 model1 <- glm(data = spider_pr, tratamiento_etiqueta ~ masa_inicial, family = "binomial")
@@ -285,11 +362,19 @@ acc1 <- mean(spider_pr$tratamiento_etiqueta == spider_pr$tratamiento_pred)
 acc1
 ```
 
-La masa inicial muestra un efecto positivo y estadísticamente significativo ($\beta = 0.0432$, $z = 2.103$, $p = 0.0354$). Por cada miligramo adicional de masa corporal, las probabilidades relativas (*odds*) de pertenecer al grupo Bien alimentado aumentan un $4.42\text{ \%}$. El modelo obtiene el mejor ajuste según el criterio de Akaike ($\text{AIC} = 39.11$) y clasifica correctamente al $67.6\text{ \%}$ de los individuos ($23/34$).
+La masa inicial muestra un efecto positivo y estadísticamente
+significativo **(beta = 0.0432, z = 2.103, p = 0.0354)**. Por cada
+miligramo adicional de masa corporal, las probabilidades relativas
+(*odds*) de pertenecer al grupo Bien alimentado aumentan un 4.42%. El
+modelo obtiene el mejor ajuste según el criterio de Akaike (= 39.11%) y
+clasifica correctamente al 67.6% de los individuos (23/34).
 
-Modelo 2: tratamiento frente a masa inicial y anchura del cefalotórax
+**Modelo 2:** tratamiento frente a masa inicial y anchura del
+cefalotórax
 
-En el segundo modelo se incorpora la anchura del cefalotórax para analizar el efecto de la masa corporal controlando por el tamaño estructural del macho.
+En el segundo modelo se incorpora la anchura del cefalotórax para
+analizar el efecto de la masa corporal controlando por el tamaño
+estructural del macho.
 
 ```{r glm-modelo2}
 model2 <- glm(data = spider_pr, 
@@ -309,11 +394,20 @@ acc2 <- mean(spider_pr$tratamiento_etiqueta == spider_pr$tratamiento_pred)
 acc2
 ```
 
-Al mantener constante el tamaño estructural, la masa inicial conserva su efecto positivo y significativo ($\beta = 0.0707$, $z = 1.971$, $p = 0.0488$; incremento de *odds* del $7.33\text{ \%}$ por miligramo), mientras que la anchura del cefalotórax no resulta significativa ($\beta = -2.0079$, $z = -0.956$, $p = 0.3389$). Aunque el AIC sube ligeramente por la penalización de añadir una variable ($\text{AIC} = 40.13$), la precisión clasificatoria mejora hasta el $73.5\text{ \%}$ ($25/34$ aciertos).
+Al mantener constante el tamaño estructural, la masa inicial conserva su
+efecto positivo y significativo (beta = 0.0707, z = 1.971, p = 0.0488;
+incremento de *odds* del 7.33 % por miligramo), mientras que la anchura
+del cefalotórax no resulta significativa **(beta = -2.0079, z = -0.956,
+p = 0.3389)**. Aunque el AIC sube ligeramente por la penalización de
+añadir una variable ({AIC} = 40.13), la precisión clasificatoria mejora
+hasta el 73.5 % (25/34 aciertos).
 
-Modelo 3: tratamiento frente a masa inicial, anchura del cefalotórax y latencia de envoltura
+**Modelo 3:** tratamiento frente a masa inicial, anchura del cefalotórax
+y latencia de envoltura
 
-Finalmente, se añade la latencia hasta iniciar la envoltura del regalo (`latencia`) para comprobar si combinar rasgos morfológicos y comportamentales incrementa la capacidad predictiva del modelo.
+Finalmente, se añade la latencia hasta iniciar la envoltura del regalo
+(`latencia`) para comprobar si combinar rasgos morfológicos y
+comportamentales incrementa la capacidad predictiva del modelo.
 
 ```{r glm-modelo3}
 model3 <- glm(data = spider_pr, 
@@ -330,73 +424,81 @@ acc3 <- mean(spider_pr$tratamiento_etiqueta == spider_pr$tratamiento_pred)
 acc3
 ```
 
-Ninguna de las variables alcanza significación individual estricta al incluirse conjuntamente (`masa_inicial`: $p = 0.0569$; `cefalotorax`: $p = 0.3685$; `latencia`: $p = 0.3750$), y el AIC aumenta a $41.26$, lo que confirma que el Modelo 1 es el más parsimonioso. No obstante, este tercer modelo alcanza la mayor tasa de acierto global de toda la serie con un $76.5\text{ \%}$ de precisión ($26/34$ individuos bien clasificados).
-
+Ninguna de las variables alcanza significación individual estricta al
+incluirse conjuntamente (`masa_inicial`: p = 0.0569; `cefalotorax`: p =
+0.3685; `latencia`: p = 0.3750), y el AIC aumenta a 41.26, lo que
+confirma que el Modelo 1 es el más parsimonioso. No obstante, este
+tercer modelo alcanza la mayor tasa de acierto global de toda la serie
+con un 76.5 % de precisión (26/34 individuos bien clasificados).
 
 # **Discusión**
-Los resultados obtenidos muestran que la disponibilidad de alimento está relacionada tanto con la masa corporal de los machos de *Pisaura mirabilis* como con la cantidad de seda utilizada durante la elaboración de los regalos nupciales. Estos resultados respaldan parcialmente la hipótesis biológica planteada inicialmente, según la cual los individuos con una mayor disponibilidad de recursos pueden realizar una mayor inversión en determinados comportamientos reproductivos.
 
-Las diferencias significativas observadas en la masa corporal inicial entre ambos tratamientos alimenticios reflejan la importancia de la disponibilidad de alimento sobre el estado físico de los individuos. Sin embargo, la masa corporal también se encuentra estrechamente relacionada con la anchura del cefalotórax, por lo que las diferencias de peso entre los machos no pueden atribuirse exclusivamente al estado nutricional. Es necesario tener en cuenta el tamaño estructural de los individuos al interpretar su condición corporal.
+Los resultados obtenidos permiten validar la hipótesis biológica
+planteada: en ***Pisaura mirabilis***, la disponibilidad previa de
+alimento determina de manera significativa tanto la condición somática
+del macho como su capacidad de inversión en la síntesis de seda durante
+la elaboración de los regalos nupciales.
 
-Por otro lado, los machos bien alimentados emplearon una cantidad de seda considerablemente superior a la de aquellos sometidos a restricción alimenticia. Este resultado es compatible con la existencia de limitaciones energéticas asociadas a la producción de seda, de manera que los individuos con mayor disponibilidad de recursos podrían destinar una mayor proporción de estos a la preparación del regalo nupcial.
+**1. Efecto de la dieta y del tamaño estructural sobre la masa
+corporal:** Efecto de la dieta y del tamaño estructural sobre la masa
+corporal: Aunque el tamaño estructural del individuo (anchura del
+cefalotórax) constituye el principal determinante alométrico del peso
+corporal ( 𝐹 , , , con un incremento medio de 1,32 = 98. 15 𝑝 = 2. 85 ×
+10 −11 𝑅 2 = 0. 7541 + 54. 55mg/mm), el contraste t de Student confirma
+que el régimen alimenticio genera diferencias estadísticamente
+significativas en la masa inicial de los machos (𝑝 = 0. 0098),
+alcanzando mayor peso aquellos sometidos a una dieta abundante (WF).
 
-Asimismo, la relación positiva entre la masa corporal inicial y el peso de la seda indica que los machos de mayor masa tienden a invertir más en la envoltura de las presas. No obstante, la masa corporal únicamente explica una parte de la variabilidad observada, lo que sugiere que existen otros factores morfológicos, fisiológicos o comportamentales que también pueden intervenir en la elaboración del regalo.
+**2. Inversión genética en seda y condición física:** La producción de
+seda está directamente limitada por el estado nutricional y las reservas
+corporales del macho. Los individuos bien alimentados depositan más del
+doble de seda de media que los machos con restricción dietética (0.
+1187mg frente a 0. 0453mg; 𝑝 = 0. 0085). De forma coherente, la
+regresión lineal simple demuestra que los machos de mayor masa invierten
+significativamente más seda en envolver la presa (𝐹 , , ), 1,28 = 8. 24
+𝑝 = 0. 0077 𝑅 2 = 0. 2275 incrementando la cantidad en + 0. 00157mg por
+cada miligramo adicional de peso corporal.
 
-Estos resultados pueden relacionarse con los obtenidos por Ghislandi et al. (2017), quienes destacaron la importancia de la seda en las estrategias reproductivas de *Pisaura mirabilis*. Sin embargo, dichos autores observaron que la elaboración de regalos sin valor nutricional no dependía necesariamente de una mala condición corporal o de una disponibilidad reducida de alimento, sino que podía constituir una estrategia alternativa para reducir los costes reproductivos. Por tanto, una menor inversión en seda no implica necesariamente la adopción de comportamientos de engaño.
-
-En cuanto a los modelos lineales generalizados, la masa corporal inicial presentó una mayor utilidad para discriminar entre los tratamientos alimenticios. La incorporación de variables adicionales permitió aumentar el porcentaje de individuos correctamente clasificados, aunque también incrementó la complejidad de los modelos. El primer modelo presentó el menor valor de AIC, por lo que proporcionó el mejor equilibrio entre ajuste y complejidad de los tres modelos evaluados. No obstante, la capacidad predictiva debe interpretarse con cautela, ya que los modelos fueron evaluados utilizando los mismos datos empleados para su ajuste.
-
-Entre las principales limitaciones del estudio se encuentran el reducido tamaño muestral, la diferencia en el número de individuos entre los tratamientos alimenticios y la ausencia de algunas observaciones correspondientes al peso de la seda. Además, al tratarse de datos obtenidos en condiciones de laboratorio, los resultados podrían no reflejar completamente la variabilidad existente en las poblaciones naturales.
-
-Desde una perspectiva biológica, sería interesante ampliar el análisis incorporando otras variables relacionadas con la calidad del regalo nupcial, el consumo previo de la presa y la duración de la envoltura, así como estudiar su relación con el éxito reproductivo. 
-
-Esto permitiría comprender mejor cómo la disponibilidad de recursos condiciona las estrategias reproductivas de los machos de esta especie.
+**3. Capacidad predictiva de los modelos logísticos (glm):**La masa
+corporal inicial resulta un predictor significativo del tratamiento
+nutricional al que pertenece el macho (Modelo1: β = 0. 0432, 𝑝 = 0.
+0354), aumentando un 4.42 las probabilidades relativas (odds) de
+pertenecer al grupo bien alimentado por cada miligramo adicional, efecto
+que se mantiene significativo incluso al controlar por el tamaño
+estructural (Modelo2: 𝑝 = 0. 0488, 7.33). Mientras que el Modelo1 es el
+más parsimonioso según el criterio de Akaike (AIC = 39. 11), la
+combinación de masa, anchura del cefalotórax y latencia de envoltura
+(Modelo3) maximiza la precisión clasificatoria hasta el 76.5 (26/34
+individuos correctamente clasificados).
 
 # **Conclusión**
 
-Los resultados obtenidos permiten validar la hipótesis biológica planteada: en
-*Pisaura mirabilis*, la disponibilidad previa de alimento determina de manera
-significativa tanto la condición somática del macho como su capacidad de inversión
-en la síntesis de seda durante la elaboración de los regalos nupciales.
+En conjunto, los resultados respaldan parcialmente la hipótesis de que
+más recursos permiten mayor inversión reproductiva en machos de
+***Pisaura mirabilis:*** la disponibilidad de alimento influyó tanto en
+la masa corporal como en la cantidad de seda de los regalos nupciales.\
 
-**1.  Efecto de la dieta y del tamaño estructural sobre la masa corporal:** Efecto de la dieta y del tamaño estructural sobre la masa corporal:
-Aunque el tamaño estructural del individuo (anchura del cefalotórax)
-constituye el principal determinante alométrico del peso corporal (
-𝐹 , , , con un incremento medio de
-1,32 = 98. 15 𝑝 = 2. 85 × 10
-−11 𝑅
-2 = 0. 7541
-+ 54. 55mg/mm), el contraste t de Student confirma que el régimen
-alimenticio genera diferencias estadísticamente significativas en la masa
-inicial de los machos (𝑝 = 0. 0098), alcanzando mayor peso aquellos
-sometidos a una dieta abundante (WF).
+Aunque la masa inicial difirió entre tratamientos, también depende mucho
+de la anchura del cefalotórax, así que no refleja solo el estado
+nutricional, sino también el tamaño estructural.\
 
-**2.  Inversión genética en seda y condición física:** La producción de seda
-está directamente limitada por el estado nutricional y las reservas corporales
-del macho. Los individuos bien alimentados depositan más del doble de seda
-de media que los machos con restricción dietética (0. 1187mg frente a
-0. 0453mg; 𝑝 = 0. 0085). De forma coherente, la regresión lineal simple
-demuestra que los machos de mayor masa invierten significativamente más
-seda en envolver la presa (𝐹 , , ),
-1,28 = 8. 24 𝑝 = 0. 0077 𝑅
-2 = 0. 2275
-incrementando la cantidad en + 0. 00157mg por cada miligramo adicional de
-peso corporal.
+Por su parte, los machos mejor alimentados pusieron más seda (coherente
+con limitaciones energéticas en su producción) y los de mayor masa
+inicial tendieron a envolver más la presa, aunque la masa solo explica
+parte de la variación y deben influir otros factores morfológicos,
+fisiológicos o conductuales.\
 
+Frente a **Ghislandi et al. (2017)**, que vieron que los regalos sin
+valor nutricional pueden ser una estrategia para abaratar costes más que
+señal de mala condición o falta de comida, menos seda aquí no implica
+necesariamente engaño.\
 
-**3.  Capacidad predictiva de los modelos logísticos (glm):**La masa corporal
-inicial resulta un predictor significativo del tratamiento nutricional al que
-pertenece el macho (Modelo1: β = 0. 0432, 𝑝 = 0. 0354), aumentando un 
-4.42 las probabilidades relativas (odds) de pertenecer al grupo
-bien alimentado por cada miligramo adicional, efecto que se mantiene
-significativo incluso al controlar por el tamaño estructural (Modelo2:
-𝑝 = 0. 0488, 7.33). Mientras que el Modelo1 es el más
-parsimonioso según el criterio de Akaike (AIC = 39. 11), la combinación de
-masa, anchura del cefalotórax y latencia de envoltura (Modelo3) maximiza la
-precisión clasificatoria hasta el 76.5 (26/34 individuos
-correctamente clasificados).
+Finalmente, en los GLM la masa inicial fue la variable más útil para
+separar tratamientos, añadir variables subió la clasificación correcta a
+costa de mayor complejidad, el primer modelo tuvo el menor AIC (mejor
+balance ajuste-complejidad), pero hay que tomar su capacidad predictiva
+con pinzas porque se evaluó con los mismos datos con los que se ajustó.
 
+# **Bibliografía**
 
-
-
-
+[@ghislandi2017]
